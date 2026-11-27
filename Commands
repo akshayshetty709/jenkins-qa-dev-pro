@@ -1,0 +1,4 @@
+cd ~/selenium-project
+sed -i '/attachmentsPattern/d' Jenkinsfile
+sed -i 's|<p>Allure HTML Report is attached as ZIP.</p>|<p><a href="${BUILD_URL}artifact/AllureReports/Allure-HTML-Report-${BUILD_NUMBER}.zip">Download Allure report ZIP</a></p><p>Open the build page and click "Allure HTML Report" on the left to view the report online.</p>|' Jenkinsfile
+grep -c attachmentsPattern Jenkinsfile
